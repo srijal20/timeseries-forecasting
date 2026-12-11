@@ -1,0 +1,302 @@
+{
+  "data": {
+    "grid_rows": 420768,
+    "gaps": [
+      {
+        "start": "2009-10-08 09:50:00",
+        "missing_steps": 2
+      },
+      {
+        "start": "2013-05-16 09:00:00",
+        "missing_steps": 1
+      },
+      {
+        "start": "2014-07-30 08:10:00",
+        "missing_steps": 1
+      },
+      {
+        "start": "2014-09-24 17:10:00",
+        "missing_steps": 95
+      },
+      {
+        "start": "2016-10-25 10:40:00",
+        "missing_steps": 445
+      }
+    ],
+    "unusable_rows": 540
+  },
+  "main": {
+    "test_windows": 41298,
+    "val_windows": 83725,
+    "test_period": [
+      "2016-03-14 19:20:00",
+      "2017-01-01 00:00:00"
+    ],
+    "metrics": [
+      {
+        "model": "Persistence",
+        "rmse_degC": 1.8732246160507202,
+        "mae_degC": 1.3935909271240234,
+        "rmse_pooled_degC": 2.0794990062713623,
+        "rmse_reduction_vs_persistence_pct": 0.0
+      },
+      {
+        "model": "Seasonal naive",
+        "rmse_degC": 3.0998222827911377,
+        "mae_degC": 2.3812568187713623,
+        "rmse_pooled_degC": 3.0998330116271973,
+        "rmse_reduction_vs_persistence_pct": -65.48054388300892
+      },
+      {
+        "model": "Ridge",
+        "rmse_degC": 1.015813946723938,
+        "mae_degC": 0.7468793988227844,
+        "rmse_pooled_degC": 1.0897680521011353,
+        "rmse_reduction_vs_persistence_pct": 45.77190914426712
+      },
+      {
+        "model": "XGBoost",
+        "rmse_degC": 0.8839574456214905,
+        "mae_degC": 0.6357581615447998,
+        "rmse_pooled_degC": 0.9409759640693665,
+        "rmse_reduction_vs_persistence_pct": 52.810920908934065
+      },
+      {
+        "model": "LSTM (tuned)",
+        "rmse_degC": 0.9024142622947693,
+        "mae_degC": 0.6566316485404968,
+        "rmse_pooled_degC": 0.9547106623649597,
+        "rmse_reduction_vs_persistence_pct": 51.8256244039057
+      },
+      {
+        "model": "Transformer (tuned)",
+        "rmse_degC": 0.892636775970459,
+        "mae_degC": 0.6482340693473816,
+        "rmse_pooled_degC": 0.9404727220535278,
+        "rmse_reduction_vs_persistence_pct": 52.34758457037649
+      }
+    ],
+    "best_configs": {
+      "lstm": {
+        "lookback": 288,
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.0005,
+        "params": 79384,
+        "val_rmse_degC": 0.9874644522659827,
+        "trials_run": 20,
+        "original_config_val_rmse_degC": 1.0064013470417856
+      },
+      "transformer": {
+        "lookback": 72,
+        "d_model": 128,
+        "heads": 2,
+        "layers": 2,
+        "ff_mult": 2,
+        "dropout": 0.1,
+        "lr": 0.0005,
+        "params": 270616,
+        "val_rmse_degC": 0.9687961207259721,
+        "trials_run": 7,
+        "original_config_val_rmse_degC": 0.9813562084703753
+      }
+    },
+    "ridge": {
+      "lookback": 288,
+      "alpha": 1e-06,
+      "val_rmse_degC": 1.1251578605336963
+    },
+    "xgboost": {
+      "max_depth": 8,
+      "lags": [
+        1,
+        2,
+        3,
+        6,
+        12,
+        18,
+        24,
+        36,
+        48,
+        72,
+        96,
+        120,
+        132,
+        138,
+        143,
+        144
+      ],
+      "n_features": 50,
+      "trees_per_step": [
+        512,
+        361,
+        401,
+        310,
+        432,
+        360,
+        315,
+        337,
+        256,
+        271,
+        309,
+        258,
+        244,
+        206,
+        257,
+        245,
+        231,
+        301,
+        264,
+        270,
+        270,
+        270,
+        282,
+        299
+      ],
+      "minutes_all_steps": 2.5
+    },
+    "rmse_at_100_min": {
+      "Persistence": 1.5889562368392944,
+      "Seasonal naive": 3.0998783111572266,
+      "Ridge": 0.9227057695388794,
+      "XGBoost": 0.8226094245910645,
+      "LSTM (tuned)": 0.8442543148994446,
+      "Transformer (tuned)": 0.8319454193115234
+    }
+  },
+  "day": {
+    "test_windows": 17292,
+    "val_windows": 17351,
+    "test_period": [
+      "2015-01-01 13:00:00",
+      "2017-01-01 00:00:00"
+    ],
+    "metrics": [
+      {
+        "model": "Persistence",
+        "rmse_degC": 3.4213967323303223,
+        "mae_degC": 2.6154232025146484,
+        "rmse_pooled_degC": 3.4213967323303223,
+        "rmse_reduction_vs_persistence_pct": 0.0
+      },
+      {
+        "model": "Ridge",
+        "rmse_degC": 3.0597188472747803,
+        "mae_degC": 2.406914234161377,
+        "rmse_pooled_degC": 3.0597188472747803,
+        "rmse_reduction_vs_persistence_pct": 10.571059521916427
+      },
+      {
+        "model": "XGBoost",
+        "rmse_degC": 2.9211747646331787,
+        "mae_degC": 2.290342330932617,
+        "rmse_pooled_degC": 2.9211747646331787,
+        "rmse_reduction_vs_persistence_pct": 14.620402333652816
+      },
+      {
+        "model": "LSTM (tuned)",
+        "rmse_degC": 2.929013729095459,
+        "mae_degC": 2.291703701019287,
+        "rmse_pooled_degC": 2.929013729095459,
+        "rmse_reduction_vs_persistence_pct": 14.391286417681815
+      },
+      {
+        "model": "Transformer (tuned)",
+        "rmse_degC": 2.951011896133423,
+        "mae_degC": 2.3270578384399414,
+        "rmse_pooled_degC": 2.951011896133423,
+        "rmse_reduction_vs_persistence_pct": 13.748327744398093
+      }
+    ],
+    "best_configs": {
+      "lstm": {
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "lookback": 120,
+        "params": 76417,
+        "val_rmse_degC": 2.858581821257113,
+        "trials_run": 12,
+        "original_config_val_rmse_degC": 2.8884072404945336
+      },
+      "transformer": {
+        "d_model": 32,
+        "heads": 8,
+        "layers": 1,
+        "ff_mult": 4,
+        "dropout": 0.0,
+        "lr": 0.0005,
+        "lookback": 120,
+        "params": 13377,
+        "val_rmse_degC": 2.815621468312224,
+        "trials_run": 11,
+        "original_config_val_rmse_degC": 2.8367498380379135
+      }
+    },
+    "ridge": {
+      "lookback": 120,
+      "alpha": 1e-06,
+      "val_rmse_degC": 2.8710277029423357
+    },
+    "xgboost": {
+      "max_depth": 4,
+      "lags": [
+        1,
+        2,
+        3,
+        6,
+        12,
+        18,
+        23,
+        24,
+        48,
+        72,
+        96,
+        119
+      ],
+      "n_features": 46,
+      "trees_per_step": [
+        201
+      ],
+      "minutes_all_steps": 0.0
+    },
+    "from_2015_05_27": {
+      "windows": 13824,
+      "metrics": [
+        {
+          "model": "Persistence",
+          "rmse_degC": 3.392242670059204,
+          "mae_degC": 2.5904970169067383
+        },
+        {
+          "model": "Ridge",
+          "rmse_degC": 3.049560785293579,
+          "mae_degC": 2.4067747592926025
+        },
+        {
+          "model": "XGBoost",
+          "rmse_degC": 2.8850133419036865,
+          "mae_degC": 2.2679178714752197
+        },
+        {
+          "model": "LSTM (tuned)",
+          "rmse_degC": 2.898306131362915,
+          "mae_degC": 2.2714061737060547
+        },
+        {
+          "model": "Transformer (tuned)",
+          "rmse_degC": 2.9273242950439453,
+          "mae_degC": 2.3143222332000732
+        }
+      ]
+    }
+  },
+  "run": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "minutes_this_run": 85.7
+  }
+}

@@ -1,0 +1,2 @@
+step,Persistence,Ridge,XGBoost,LSTM (tuned),Transformer (tuned)
+24,3.4213967,3.0597188,2.9211748,2.9290137,2.951012

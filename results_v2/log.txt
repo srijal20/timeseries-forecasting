@@ -1,0 +1,109 @@
+
+==== experiments.py started 2026-12-11 18:34:23 on cuda (Tesla T4), torch 2.14.1+cu130 ====
+regular 10-min grid: 420768 rows; gaps in the raw data: [{'start': '2009-10-08 09:50:00', 'missing_steps': 2}, {'start': '2013-05-16 09:00:00', 'missing_steps': 1}, {'start': '2014-07-30 08:10:00', 'missing_steps': 1}, {'start': '2014-09-24 17:10:00', 'missing_steps': 95}, {'start': '2016-10-25 10:40:00', 'missing_steps': 445}]; rows inside gaps longer than 30 min: 540
+
+######## Task 'main' ########
+rows 420768, train/val/test split at rows 294537 / 378691; 83725 validation and 41298 test windows
+[ridge] lookback 72: best val RMSE so far 1.2213 degC (7 s)
+[ridge] lookback 144: best val RMSE so far 1.1388 degC (21 s)
+[ridge] lookback 288: best val RMSE so far 1.1252 degC (78 s)
+[ridge] chosen {'lookback': 288, 'alpha': 1e-06, 'val_rmse_degC': 1.1251578605336963}
+[xgb] depth 4: val RMSE on steps [6, 24] = 1.0943 degC (14 s)
+[xgb] depth 6: val RMSE on steps [6, 24] = 1.0815 degC (12 s)
+[xgb] depth 8: val RMSE on steps [6, 24] = 1.0765 degC (13 s)
+[xgb] chosen depth 8; trained 24 step models in 2.5 min
+
+=== Tuning LSTM on task 'main': 20 trials, budget 35 min (0 already done) ===
+[lstm] trial  0 {"lookback": 144, "hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.001} -> val RMSE 1.0064 degC (best epoch 8/12, 1.0 min)
+[lstm] trial  1 {"lookback": 144, "hidden": 64, "layers": 1, "dropout": 0.1, "lr": 0.0002} -> val RMSE 1.0089 degC (best epoch 13/17, 0.8 min)
+[lstm] trial  2 {"lookback": 144, "hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.0005} -> val RMSE 1.0019 degC (best epoch 13/17, 1.2 min)
+[lstm] trial  3 {"lookback": 288, "hidden": 32, "layers": 3, "dropout": 0.0, "lr": 0.0005} -> val RMSE 1.0067 degC (best epoch 15/19, 1.9 min)
+[lstm] trial  4 {"lookback": 72, "hidden": 32, "layers": 3, "dropout": 0.1, "lr": 0.0002} -> val RMSE 1.0571 degC (best epoch 30/30, 1.8 min)
+[lstm] trial  5 {"lookback": 288, "hidden": 128, "layers": 1, "dropout": 0.1, "lr": 0.001} -> val RMSE 1.0006 degC (best epoch 6/10, 1.3 min)
+[lstm] trial  6 {"lookback": 288, "hidden": 32, "layers": 3, "dropout": 0.1, "lr": 0.0005} -> val RMSE 1.0259 degC (best epoch 24/28, 3.0 min)
+[lstm] trial  7 {"lookback": 288, "hidden": 32, "layers": 2, "dropout": 0.1, "lr": 0.0005} -> val RMSE 1.0042 degC (best epoch 20/24, 1.9 min)
+[lstm] trial  8 {"lookback": 288, "hidden": 128, "layers": 1, "dropout": 0.3, "lr": 0.0005} -> val RMSE 0.9875 degC (best epoch 20/24, 3.1 min)
+[lstm] trial  9 {"lookback": 144, "hidden": 128, "layers": 2, "dropout": 0.0, "lr": 0.0002} -> val RMSE 1.0145 degC (best epoch 9/13, 1.7 min)
+[lstm] trial 10 {"lookback": 144, "hidden": 32, "layers": 3, "dropout": 0.1, "lr": 0.0002} -> val RMSE 1.0568 degC (best epoch 27/30, 2.0 min)
+[lstm] trial 11 {"lookback": 72, "hidden": 32, "layers": 3, "dropout": 0.0, "lr": 0.001} -> val RMSE 1.0140 degC (best epoch 10/14, 0.8 min)
+[lstm] trial 12 {"lookback": 72, "hidden": 128, "layers": 2, "dropout": 0.0, "lr": 0.001} -> val RMSE 1.0348 degC (best epoch 4/8, 0.6 min)
+[lstm] trial 13 {"lookback": 144, "hidden": 128, "layers": 2, "dropout": 0.0, "lr": 0.0005} -> val RMSE 1.0164 degC (best epoch 6/10, 1.3 min)
+[lstm] trial 14 {"lookback": 288, "hidden": 64, "layers": 3, "dropout": 0.0, "lr": 0.0002} -> val RMSE 1.0027 degC (best epoch 16/20, 3.4 min)
+[lstm] trial 15 {"lookback": 144, "hidden": 128, "layers": 1, "dropout": 0.3, "lr": 0.0002} -> val RMSE 0.9917 degC (best epoch 26/30, 2.1 min)
+[lstm] trial 16 {"lookback": 288, "hidden": 64, "layers": 2, "dropout": 0.0, "lr": 0.0002} -> val RMSE 0.9949 degC (best epoch 16/20, 2.4 min)
+[lstm] trial 17 {"lookback": 144, "hidden": 64, "layers": 3, "dropout": 0.0, "lr": 0.0005} -> val RMSE 1.0119 degC (best epoch 7/11, 1.0 min)
+[lstm] trial 18 {"lookback": 72, "hidden": 32, "layers": 1, "dropout": 0.0, "lr": 0.0002} -> val RMSE 1.0049 degC (best epoch 28/30, 1.2 min)
+[lstm] trial 19 {"lookback": 288, "hidden": 64, "layers": 2, "dropout": 0.0, "lr": 0.001} -> val RMSE 1.0112 degC (best epoch 7/11, 1.3 min)
+
+=== Tuning TRANSFORMER on task 'main': 20 trials, budget 35 min (0 already done) ===
+[transformer] trial  0 {"lookback": 144, "d_model": 64, "heads": 4, "layers": 2, "ff_mult": 2, "dropout": 0.1, "lr": 0.001} -> val RMSE 0.9814 degC (best epoch 5/9, 3.6 min)
+[transformer] trial  1 {"lookback": 72, "d_model": 128, "heads": 2, "layers": 2, "ff_mult": 2, "dropout": 0.1, "lr": 0.0005} -> val RMSE 0.9688 degC (best epoch 6/10, 2.8 min)
+[transformer] trial  2 {"lookback": 144, "d_model": 128, "heads": 4, "layers": 1, "ff_mult": 2, "dropout": 0.1, "lr": 0.001} -> val RMSE 0.9909 degC (best epoch 10/14, 4.3 min)
+[transformer] trial  3 {"lookback": 144, "d_model": 64, "heads": 8, "layers": 1, "ff_mult": 4, "dropout": 0.1, "lr": 0.0002} -> val RMSE 0.9736 degC (best epoch 27/30, 8.5 min)
+[transformer] trial  4 {"lookback": 72, "d_model": 128, "heads": 2, "layers": 2, "ff_mult": 2, "dropout": 0.0, "lr": 0.001} -> val RMSE 0.9995 degC (best epoch 4/8, 2.0 min)
+[transformer] trial  5 {"lookback": 288, "d_model": 128, "heads": 2, "layers": 2, "ff_mult": 2, "dropout": 0.1, "lr": 0.0002} -> val RMSE 0.9819 degC (best epoch 8/12, 13.7 min)
+[transformer] trial  6 {"lookback": 72, "d_model": 128, "heads": 2, "layers": 2, "ff_mult": 4, "dropout": 0.2, "lr": 0.001} -> val RMSE 1.0028 degC (best epoch 4/8, 2.5 min)
+[transformer] time budget reached after 37.3 min; stopping the search.
+
+[main] test results (41298 windows):
+              model  rmse_degC  mae_degC  rmse_pooled_degC  rmse_reduction_vs_persistence_pct
+        Persistence     1.8732    1.3936            2.0795                             0.0000
+     Seasonal naive     3.0998    2.3813            3.0998                           -65.4805
+              Ridge     1.0158    0.7469            1.0898                            45.7719
+            XGBoost     0.8840    0.6358            0.9410                            52.8109
+       LSTM (tuned)     0.9024    0.6566            0.9547                            51.8256
+Transformer (tuned)     0.8926    0.6482            0.9405                            52.3476
+
+######## Task 'day' ########
+rows 70128, train/val/test split at rows 35064 / 52596; 17351 validation and 17292 test windows
+[ridge] lookback 120: best val RMSE so far 2.8710 degC (2 s)
+[ridge] chosen {'lookback': 120, 'alpha': 1e-06, 'val_rmse_degC': 2.8710277029423357}
+[xgb] depth 4: val RMSE on steps [24] = 2.7936 degC (1 s)
+[xgb] depth 6: val RMSE on steps [24] = 2.7968 degC (1 s)
+[xgb] depth 8: val RMSE on steps [24] = 2.8100 degC (1 s)
+[xgb] chosen depth 4; trained 1 step models in 0.0 min
+
+=== Tuning LSTM on task 'day': 12 trials, budget 8 min (0 already done) ===
+[lstm] trial  0 {"lookback": 120, "hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.001} -> val RMSE 2.8884 degC (best epoch 4/8, 0.1 min)
+[lstm] trial  1 {"hidden": 64, "layers": 2, "dropout": 0.0, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8662 degC (best epoch 8/12, 0.1 min)
+[lstm] trial  2 {"hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8723 degC (best epoch 9/13, 0.1 min)
+[lstm] trial  3 {"hidden": 128, "layers": 1, "dropout": 0.1, "lr": 0.001, "lookback": 120} -> val RMSE 2.8586 degC (best epoch 2/6, 0.0 min)
+[lstm] trial  4 {"hidden": 128, "layers": 2, "dropout": 0.3, "lr": 0.0002, "lookback": 120} -> val RMSE 2.8863 degC (best epoch 10/14, 0.2 min)
+[lstm] trial  5 {"hidden": 64, "layers": 1, "dropout": 0.3, "lr": 0.001, "lookback": 120} -> val RMSE 2.8624 degC (best epoch 3/7, 0.0 min)
+[lstm] trial  6 {"hidden": 64, "layers": 3, "dropout": 0.0, "lr": 0.0005, "lookback": 120} -> val RMSE 2.9020 degC (best epoch 8/12, 0.1 min)
+[lstm] trial  7 {"hidden": 64, "layers": 3, "dropout": 0.3, "lr": 0.001, "lookback": 120} -> val RMSE 2.9429 degC (best epoch 4/8, 0.1 min)
+[lstm] trial  8 {"hidden": 64, "layers": 3, "dropout": 0.1, "lr": 0.001, "lookback": 120} -> val RMSE 2.9362 degC (best epoch 6/10, 0.1 min)
+[lstm] trial  9 {"hidden": 32, "layers": 3, "dropout": 0.1, "lr": 0.0002, "lookback": 120} -> val RMSE 2.9654 degC (best epoch 12/16, 0.1 min)
+[lstm] trial 10 {"hidden": 128, "layers": 2, "dropout": 0.1, "lr": 0.001, "lookback": 120} -> val RMSE 2.8928 degC (best epoch 2/6, 0.1 min)
+[lstm] trial 11 {"hidden": 128, "layers": 1, "dropout": 0.0, "lr": 0.0002, "lookback": 120} -> val RMSE 2.8780 degC (best epoch 6/10, 0.1 min)
+
+=== Tuning TRANSFORMER on task 'day': 12 trials, budget 8 min (0 already done) ===
+[transformer] trial  0 {"lookback": 120, "d_model": 64, "heads": 4, "layers": 2, "ff_mult": 2, "dropout": 0.1, "lr": 0.001} -> val RMSE 2.8367 degC (best epoch 2/6, 0.2 min)
+[transformer] trial  1 {"d_model": 32, "heads": 8, "layers": 1, "ff_mult": 4, "dropout": 0.0, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8156 degC (best epoch 8/12, 0.5 min)
+[transformer] trial  2 {"d_model": 64, "heads": 8, "layers": 2, "ff_mult": 2, "dropout": 0.0, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8239 degC (best epoch 2/6, 0.2 min)
+[transformer] trial  3 {"d_model": 64, "heads": 4, "layers": 3, "ff_mult": 2, "dropout": 0.2, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8770 degC (best epoch 7/11, 0.6 min)
+[transformer] trial  4 {"d_model": 128, "heads": 2, "layers": 3, "ff_mult": 2, "dropout": 0.1, "lr": 0.001, "lookback": 120} -> val RMSE 2.8810 degC (best epoch 2/6, 0.5 min)
+[transformer] trial  5 {"d_model": 32, "heads": 8, "layers": 3, "ff_mult": 2, "dropout": 0.1, "lr": 0.0002, "lookback": 120} -> val RMSE 2.8384 degC (best epoch 18/22, 3.2 min)
+[transformer] trial  6 {"d_model": 64, "heads": 8, "layers": 1, "ff_mult": 2, "dropout": 0.1, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8186 degC (best epoch 5/9, 0.2 min)
+[transformer] trial  7 {"d_model": 64, "heads": 2, "layers": 3, "ff_mult": 2, "dropout": 0.1, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8613 degC (best epoch 1/5, 0.2 min)
+[transformer] trial  8 {"d_model": 64, "heads": 8, "layers": 3, "ff_mult": 2, "dropout": 0.0, "lr": 0.0002, "lookback": 120} -> val RMSE 2.8429 degC (best epoch 2/6, 0.4 min)
+[transformer] trial  9 {"d_model": 32, "heads": 8, "layers": 2, "ff_mult": 4, "dropout": 0.2, "lr": 0.0002, "lookback": 120} -> val RMSE 2.8470 degC (best epoch 13/17, 1.7 min)
+[transformer] trial 10 {"d_model": 64, "heads": 4, "layers": 3, "ff_mult": 4, "dropout": 0.2, "lr": 0.0005, "lookback": 120} -> val RMSE 2.8567 degC (best epoch 3/7, 0.4 min)
+[transformer] time budget reached after 8.2 min; stopping the search.
+
+[day] test results (17292 windows):
+              model  rmse_degC  mae_degC  rmse_pooled_degC  rmse_reduction_vs_persistence_pct
+        Persistence     3.4214    2.6154            3.4214                             0.0000
+              Ridge     3.0597    2.4069            3.0597                            10.5711
+            XGBoost     2.9212    2.2903            2.9212                            14.6204
+       LSTM (tuned)     2.9290    2.2917            2.9290                            14.3913
+Transformer (tuned)     2.9510    2.3271            2.9510                            13.7483
+[day] test from 2015-05-27:
+              model  rmse_degC  mae_degC
+        Persistence     3.3922    2.5905
+              Ridge     3.0496    2.4068
+            XGBoost     2.8850    2.2679
+       LSTM (tuned)     2.8983    2.2714
+Transformer (tuned)     2.9273    2.3143
+
+All done in 85.7 min. Results are in results_v2 (saved from Colab)
